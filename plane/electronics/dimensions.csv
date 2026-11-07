@@ -1,0 +1,8 @@
+part,weight (gms),length (mm),width (mm),height (mm)
+battery (ABSD 2200mAh 3S lipo),178,106,34,23
+ESC,25,0,0,0
+propellor motor,55,~30,~30,12~15
+propellor,15,0,0,0
+pdb,20,50,36,20
+"servo motor (rudder, aileron, elevator)",11,0,0,0
+reciever,8,0,0,0
