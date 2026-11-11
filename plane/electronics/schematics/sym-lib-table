@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "WOTS_Custom") (type "KiCad") (uri "${KIPRJMOD}/WOTS_Custom.kicad_sym") (options "") (descr ""))
+)
