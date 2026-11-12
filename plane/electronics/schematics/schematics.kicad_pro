@@ -380,12 +380,42 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Pins",
+          "name": "Sim.Pins",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Device",
+          "name": "Sim.Device",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -430,13 +460,17 @@
         "uuid": "df3d5b03-a35e-4658-8f99-291eb786c07a"
       }
     ],
-    "used_designators": "#FLG1-2,#PWR1-4,BT1,M1,U1-2",
+    "used_designators": "#FLG1-2,#PWR1-10,BT1,M1-5,U1-3",
     "variants": []
   },
   "sheets": [
     [
       "df3d5b03-a35e-4658-8f99-291eb786c07a",
       "schematics"
+    ],
+    [
+      "0659d5bd-f9a5-420d-b772-d4340ba41f26",
+      "Telemetry System"
     ]
   ],
   "text_variables": {},

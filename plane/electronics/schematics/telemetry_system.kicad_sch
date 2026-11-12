@@ -1,0 +1,11 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3f08674b-392c-44f0-9787-b7b8b69f9428")
+	(paper "A4")
+	(title_block
+		(comment 4 "Author: Divij Verma")
+	)
+	(lib_symbols)
+)
