@@ -6,3 +6,4 @@ propellor,15,0,0,0
 pdb,20,50,36,20
 "servo motor (rudder, aileron, elevator)",11,0,0,0
 reciever,8,0,0,0
+"telemetry module",150,120,80,30
