@@ -8,7 +8,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "v0"
+      "sch_revision": "v1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -460,7 +460,7 @@
         "uuid": "df3d5b03-a35e-4658-8f99-291eb786c07a"
       }
     ],
-    "used_designators": "#FLG1-2,#PWR1-10,BT1,M1-5,U1-3",
+    "used_designators": "#FLG1-2,#PWR1-27,BT1,BZ1,C1-5,D1-4,M1-5,Q1-3,R1-9,U1-11",
     "variants": []
   },
   "sheets": [
@@ -469,8 +469,12 @@
       "schematics"
     ],
     [
-      "0659d5bd-f9a5-420d-b772-d4340ba41f26",
-      "Telemetry System"
+      "82eb5f51-8a6d-41e6-b601-c5918ff8dd17",
+      "Auxilliary Controller"
+    ],
+    [
+      "1b2a299f-d7bf-40fe-b8dc-12653c523820",
+      "Indicator Lights"
     ]
   ],
   "text_variables": {},

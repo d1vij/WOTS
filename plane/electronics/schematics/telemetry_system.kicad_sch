@@ -8,4 +8,55 @@
 		(comment 4 "Author: Divij Verma")
 	)
 	(lib_symbols)
+	(wire
+		(pts
+			(xy 66.04 64.77) (xy 71.12 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3618b34f-9263-410d-8fe3-66308b37b1c7")
+	)
+	(wire
+		(pts
+			(xy 66.04 54.61) (xy 66.04 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42e1c4a5-8013-4034-bde2-f3eea0c308a9")
+	)
+	(wire
+		(pts
+			(xy 71.12 54.61) (xy 66.04 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65ef9334-9abf-42f5-8ed1-a135a96562d8")
+	)
+	(wire
+		(pts
+			(xy 71.12 64.77) (xy 71.12 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac088524-f03e-4bf1-9c0e-6327023ea609")
+	)
+	(hierarchical_label "VCC_3V"
+		(shape input)
+		(at 71.12 54.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f77e7148-f0f2-4eb4-8991-93ee02a66a5c")
+	)
 )
