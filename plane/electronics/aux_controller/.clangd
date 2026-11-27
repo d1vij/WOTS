@@ -1,4 +1,4 @@
 CompileFlags:
    CompilationDatabase: build
    Remove: [-m*, -f*]
-   Add: [-Wall, -Werror]
+   Add: [-Wall, -Werror, -std=c++17]
