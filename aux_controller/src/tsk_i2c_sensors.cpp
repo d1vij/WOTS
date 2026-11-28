@@ -20,10 +20,12 @@ static void tsk_i2c_sensors(void* p)
     TickType_t last_tick = xTaskGetTickCount();
 
     while (true) {
-        logger_data_t data;
-        data.ts = millis();
-        data.type = LOG_EVENT_TYPE::I2C_SENSOR_TASK;
+        logger_data_t data = {};
 
+        data.ts = millis();
+        data.type = LogType::I2C;
+
+        // TODO: uncomment once i get a working mpu6050 module
         /*         mpu.getEvent(&accel, &gyro, &temp);
 
                 data.i2c.accle.x = accel.acceleration.x;
@@ -37,7 +39,7 @@ static void tsk_i2c_sensors(void* p)
                 data.i2c.temp = temp.temperature;
          */
         data.i2c.altitude = bmp.readAltitude(ground_pressure);
-        log_telemetry(data);
+        log(data);
 
         xTaskDelayUntil(&last_tick, pdMS_TO_TICKS(20));  // 50Hz in sync with mpu's rate
     }
@@ -49,10 +51,12 @@ void init_i2c_sensors()
 {
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
 
+    // NOTE: this will fail cuz my ahh burned the only mpu6050 that i had
     if (!mpu.begin(I2C_ADDR_MPU6050, &Wire)) {
         log_serial("Unable to init MPU6050");
         // abort();
     };
+
     if (!bmp.begin(I2C_ADDR_BMP280)) {
         log_serial("Unable to init BMP280");
         abort();
@@ -68,14 +72,14 @@ void init_i2c_sensors()
                     Adafruit_BMP280::FILTER_X4, Adafruit_BMP280::STANDBY_MS_1);
 
     float sum = 0;
-    // get average readings to filter out noise at bool
+
+    // get average readings to filter out noise at boot
     for (int i = 0; i < 20; i++) {
         sum += bmp.readPressure();
         vTaskDelay(pdMS_TO_TICKS(20));
     }
 
     ground_pressure = (sum / 20.0f) / 100.0f;  // divide by 100 to convert pa to hpa
-                                               //
 
     xTaskCreatePinnedToCore(tsk_i2c_sensors, "i2c sensors", 4096, nullptr, 1, nullptr, APP_CPU_NUM);
 }

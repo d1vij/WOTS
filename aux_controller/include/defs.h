@@ -17,3 +17,4 @@ inline constexpr int I2C_ADDR_MPU6050 = 0x68;
 inline constexpr int I2C_ADDR_BMP280 = 0x77;
 
 inline constexpr int LOGGER_QUEUE_SIZE = 100;
+inline constexpr int MAX_LOG_MSG_LEN = 1024; // number of characters including null term

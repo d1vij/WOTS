@@ -16,17 +16,17 @@ void init_logger()
         abort();
     }
 
-    xTaskCreatePinnedToCore(tsk_logger, "logger", 4096, nullptr, 1, nullptr, APP_CPU_NUM);
+    xTaskCreatePinnedToCore(tsk_logger, "logger", (4096 + MAX_LOG_MSG_LEN), nullptr, 1, nullptr,
+                            APP_CPU_NUM);
     log_serial("successfully initialized logger queue");
 }
 
-void log_serial(const char* msg) { Serial.printf("[*] (%lu) %s\n", millis(), msg); }
-
-BaseType_t log_telemetry(logger_data_t data, TickType_t ticks_to_wait)
+BaseType_t log(logger_data_t data, TickType_t ticks_to_wait)
 {
     BaseType_t status = xQueueSend(logger_queue, &data, ticks_to_wait);
     if (status == errQUEUE_FULL) {
         char buff[96];
+        // this wont be logged to sd card, since the log queue is already full
         snprintf(buff, sizeof(buff), "unable to log metric sent at %lu cause the queue is full",
                  (unsigned long)data.ts);
         log_serial(buff);
@@ -34,40 +34,94 @@ BaseType_t log_telemetry(logger_data_t data, TickType_t ticks_to_wait)
     return status;
 }
 
-static void logger_data_to_ser(const logger_data_t* data)
+void log_serial(const char* msg)
 {
-    const char* event_name = get_event_name(data->type);
-    Serial.printf("%s ", event_name);
+    logger_data_t data = {};
+    data.ts = millis();
+    data.type = LogType::LOG;
+    strncpy(data.log.msg, msg, MAX_LOG_MSG_LEN - 1);
+    data.log.msg[MAX_LOG_MSG_LEN - 1] = '\0';
 
-    switch (data->type) {
-        case I2C_SENSOR_TASK: {
-            const float_vec_3d_t* accle = &data->i2c.accle;
-            Serial.printf("accle X %f Y %f Z %f ", accle->x, accle->y, accle->z);
+    log(data);
+}
 
-            const float_vec_3d_t* gyro = &data->i2c.gyro;
-            Serial.printf("gyro X %f Y %f Z %f ", gyro->x, gyro->y, gyro->z);
-
-            Serial.printf("altitude %f", data->i2c.altitude);
-            Serial.println();
-            break;
-        }
-        case GPS_SENSOR_TASK: {
-            Serial.printf("lat %f long %f alt %f", data->gps.lat, data->gps.lng, data->gps.alt);
-            Serial.println();
-            break;
-        }
-    }
+void log_err(const char* msg)
+{
+    logger_data_t data = {};
+    data.ts = millis();
+    data.type = LogType::ERR;
+    strncpy(data.log.msg, msg, MAX_LOG_MSG_LEN - 1);
+    data.log.msg[MAX_LOG_MSG_LEN - 1] = '\0';
+    
+    log(data);
 }
 
 void tsk_logger(void* p)
 {
-    logger_data_t buff;
+    logger_data_t data;
+    char data_enc[MAX_LOG_MSG_LEN];
 
     while (true) {
-        if (xQueueReceive(logger_queue, &buff, portMAX_DELAY) == pdTRUE) {
-            logger_data_to_ser(&buff);
+        if (xQueueReceive(logger_queue, &data, portMAX_DELAY) == pdTRUE) {
+            encode_log_data(&data, data_enc, MAX_LOG_MSG_LEN);
         } else {
             log_serial("unable to rcv queue item");
         };
+    }
+}
+
+/**
+ * returns number of bytes written to buffer
+ */
+size_t encode_log_data(const logger_data_t* data, char* buffer, size_t buffer_size)
+{
+    snprintf(buffer, buffer_size, "%lu %d", (unsigned long)data->ts, data->type);
+
+    switch(data->type)
+    {
+        /**
+         * Data is formatted as
+         * accn_x accn_y accn_z gyro_x gyro_y gyro_z temp altitude
+         */
+        case LogType::I2C: {
+            const float_vec_3d_t* accle = &data->i2c.accle;
+            const float_vec_3d_t* gyro = &data->i2c.gyro;
+
+            // clang-format off
+            return snprintf(buffer, buffer_size,
+                            "%s "
+                            "%f %f %f "
+                            "%f %f %f "
+                            "%.2f "
+                            "%.2f\n",
+                            buffer, 
+                            accle->x, accle->y, accle->z,
+                            gyro->x, gyro->y, gyro->z,
+                            data->i2c.temp,
+                            data->i2c.altitude);
+            // clang-format on
+        }
+
+        /**
+         * Data is formatted as
+         * latitude longitude altitude
+         */
+        case LogType::GPS: {
+            return snprintf(buffer, buffer_size, "%s %f %f %.2f\n", buffer, data->gps.lat,
+                            data->gps.lng, data->gps.alt);
+        }
+
+        /**
+         * Data is formatted as
+         * msg
+         */
+        case LogType::LOG:
+        case LogType::ERR: {
+            return snprintf(buffer, buffer_size, "%s %s\n", buffer, data->log.msg);
+        }
+
+        default: {
+            return snprintf(buffer, buffer_size, "%s unknown reading type\n", buffer);
+        }
     }
 }

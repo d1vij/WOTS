@@ -13,9 +13,6 @@ static HardwareSerial gpsSerial(2);
 void tsk_gps(void*)
 {
     while (true) {
-        // Serial.printf("chars %lu  ok %lu  bad %lu  sats %u valid %d\n", gps.charsProcessed(),
-        //               gps.passedChecksum(), gps.failedChecksum(), gps.satellites.value(),
-        //               gps.satellites.isValid());
         bool updated = false;
 
         while (gpsSerial.available()) {
@@ -29,13 +26,13 @@ void tsk_gps(void*)
         if (updated && gps.location.isValid() && gps.location.isUpdated()) {
             logger_data_t data = {};
             data.ts = millis();
-            data.type = LOG_EVENT_TYPE::GPS_SENSOR_TASK;
+            data.type = LogType::GPS;
 
             data.gps.lat = gps.location.lat();
             data.gps.lng = gps.location.lng();
             data.gps.alt = gps.altitude.meters();
 
-            log_telemetry(data);
+            log(data);
         }
 
         vTaskDelay(pdMS_TO_TICKS(20));

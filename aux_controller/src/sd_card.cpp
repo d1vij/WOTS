@@ -7,6 +7,8 @@
 
 static SPIClass vspi(VSPI);
 
+File log_file;
+
 void init_sd_card()
 {
     SPI.begin(PIN_SD_SCK, PIN_SD_MISO, PIN_SD_MOSI, PIN_SD_CS);
@@ -31,8 +33,8 @@ void init_sd_card()
         abort();
     }
 
-    file = SD.open(name, FILE_WRITE);
-    if (!file) {
+    log_file = SD.open(name, FILE_WRITE);
+    if (!log_file) {
         log_serial("unable to open file");
         abort();
     }
