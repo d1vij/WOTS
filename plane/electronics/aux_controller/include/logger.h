@@ -2,15 +2,15 @@
 
 #include <freertos/FreeRTOS.h>
 
-enum LOG_EVENT_TYPE {
-    I2C_SENSOR_TASK,
-};
+enum LOG_EVENT_TYPE { I2C_SENSOR_TASK, GPS_SENSOR_TASK };
 
 inline const char* get_event_name(LOG_EVENT_TYPE event_type)
 {
     switch (event_type) {
         case I2C_SENSOR_TASK:
             return "I2C_SENSOR_TASK";
+        case GPS_SENSOR_TASK:
+            return "GPS_SENSOR_TASK";
         default:
             return "unknown";
     }
@@ -31,11 +31,16 @@ struct log_value_i2c_t {
     float altitude;  // in meters
 };
 
+struct log_value_gps_t {
+    float lat, lng, alt;
+};
+
 struct logger_data_t {
     LOG_EVENT_TYPE type;
     unsigned long ts;
     union {
         log_value_i2c_t i2c;
+        log_value_gps_t gps;
     };
 };
 

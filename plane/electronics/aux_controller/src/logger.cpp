@@ -51,6 +51,11 @@ static void logger_data_to_ser(const logger_data_t* data)
             Serial.println();
             break;
         }
+        case GPS_SENSOR_TASK: {
+            Serial.printf("lat %f long %f alt %f", data->gps.lat, data->gps.lng, data->gps.alt);
+            Serial.println();
+            break;
+        }
     }
 }
 

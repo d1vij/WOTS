@@ -21,10 +21,10 @@ static void tsk_i2c_sensors(void* p)
 
     while (true) {
         logger_data_t data;
+        data.ts = millis();
+        data.type = LOG_EVENT_TYPE::I2C_SENSOR_TASK;
 
         /*         mpu.getEvent(&accel, &gyro, &temp);
-                data.ts = millis();
-                data.type = LOG_EVENT_TYPE::I2C_SENSOR_TASK;
 
                 data.i2c.accle.x = accel.acceleration.x;
                 data.i2c.accle.y = accel.acceleration.y;
